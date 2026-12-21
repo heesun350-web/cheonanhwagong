@@ -114,7 +114,7 @@ function draw(){
  $('figs').innerHTML=`<div><b>${items.length}</b><span>개 앱</span></div>`;
  const qq=q.trim().toLowerCase(),list=items.filter(a=>(cat==='all'||a.cat===cat)&&(!qq||(a.title+' '+(a.desc||'')).toLowerCase().includes(qq)));
  $('board').innerHTML=list.map(a=>{const i=items.indexOf(a),c=(CAT[a.cat]||CAT.etc)[1];
-  return `<div class="el" style="--c:${c}"><a href="${esc(okUrl(a.url)?a.url:'#')}" target="_blank" rel="noopener"><span class="n">${i+1}</span><span class="s">${esc(a.sym||autoSym(a.title))}</span><span class="t">${esc(a.title)}</span><span class="d">${esc(a.desc)}</span></a></div>`}).join('');
+  return `<div class="el" style="--c:${c}"><a href="${esc(okUrl(a.url)?a.url:'#')}"><span class="n">${i+1}</span><span class="s">${esc(a.sym||autoSym(a.title))}</span><span class="t">${esc(a.title)}</span><span class="d">${esc(a.desc)}</span></a></div>`}).join('');
  $('state').textContent=list.length?'':(items.length?'찾는 앱이 없어요.':'아직 올라온 앱이 없어요.');$('state').hidden=!$('state').textContent;
 }
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.k;draw()});
